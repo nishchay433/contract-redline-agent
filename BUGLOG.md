@@ -40,3 +40,8 @@ Real errors encountered while building and running this project, and how they we
 - **Symptom:** Live deployed app routed all 8 clauses to `Human review` with `504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.`
 - **Cause:** `HttpOptions(timeout=45_000)` was too tight for a full 4-clause `gemini-helium` batch, and `_is_rate_limit_or_transient()` didn't retry `504` / `deadline_exceeded`.
 - **Fix:** Increased `REQUEST_TIMEOUT_MS` to `90_000` (90s) and added `"504"` and `"deadline_exceeded"` to the transient retry list in `agents.py`.
+
+## 9. `gemini-helium` free-tier daily quota is 20 requests/day
+- **Symptom:** `429 RESOURCE_EXHAUSTED` — `Generate content requests per day limit exceeded on Free Tier (limit: 20, model: gemini-helium)`.
+- **Cause:** Repeated local + deployed tests hit the 20 RPD free-tier cap for `gemini-helium` (quota is tracked per model). Safe fallback worked as designed: all clauses routed to `Human review` ("Never auto-approved on error").
+- **Fix/Mitigation:** Switch `GEMINI_MODEL` in Streamlit Secrets / `.env` to `gemini-3.5-flash` (separate quota bucket) for additional testing today, and use **Clauses per batch = `8`** for the sample contract to cut calls from ~6 down to ~3 per run.
