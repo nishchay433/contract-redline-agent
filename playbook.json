@@ -1,0 +1,81 @@
+{
+  "name": "Zycus Standard Contract Playbook",
+  "rules": [
+    {
+      "id": "PB-01",
+      "topic": "Liability Cap",
+      "rule": "Liability cap must not exceed 12 months of fees paid under the agreement.",
+      "why_it_matters": "Uncapped or excessive liability exposure is a standard deal-breaker for procurement contracts.",
+      "serious": true,
+      "numeric_limit": {
+        "metric": "liability_cap_months",
+        "operator": "<=",
+        "value": 12,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "PB-02",
+      "topic": "Termination for Convenience",
+      "rule": "Termination for convenience requires at least 30 days' written notice.",
+      "why_it_matters": "Shorter notice periods don't give enough time to transition critical procurement workflows.",
+      "serious": false,
+      "numeric_limit": {
+        "metric": "termination_notice_days",
+        "operator": ">=",
+        "value": 30,
+        "unit": "days"
+      }
+    },
+    {
+      "id": "PB-03",
+      "topic": "Auto-Renewal",
+      "rule": "Auto-renewal terms must include a notice period of at least 30 days before renewal, and must be cancellable without penalty.",
+      "why_it_matters": "Silent auto-renewals with penalties trap the company into unwanted terms.",
+      "serious": false,
+      "numeric_limit": {
+        "metric": "renewal_notice_days",
+        "operator": ">=",
+        "value": 30,
+        "unit": "days"
+      }
+    },
+    {
+      "id": "PB-04",
+      "topic": "Data Ownership",
+      "rule": "Data ownership: all data processed under the agreement remains the property of Zycus (or its customer, where applicable).",
+      "why_it_matters": "Ambiguous data ownership clauses create downstream compliance and IP risk.",
+      "serious": true,
+      "numeric_limit": null
+    },
+    {
+      "id": "PB-05",
+      "topic": "Indemnification",
+      "rule": "Indemnification must be mutual, not one-sided.",
+      "why_it_matters": "One-sided indemnification unfairly shifts risk onto Zycus.",
+      "serious": true,
+      "numeric_limit": null
+    },
+    {
+      "id": "PB-06",
+      "topic": "Payment Terms",
+      "rule": "Payment terms should be Net 30 or longer; anything shorter needs escalation.",
+      "why_it_matters": "Shorter payment cycles create working-capital strain and are non-standard.",
+      "serious": false,
+      "numeric_limit": {
+        "metric": "payment_net_days",
+        "operator": ">=",
+        "value": 30,
+        "unit": "days"
+      }
+    },
+    {
+      "id": "PB-07",
+      "topic": "Governing Law / Jurisdiction",
+      "rule": "Governing law/jurisdiction should be a mutually neutral or Zycus-favorable jurisdiction, not automatically the counterparty's home jurisdiction.",
+      "why_it_matters": "Unfavorable jurisdiction increases legal cost and risk if disputes arise.",
+      "serious": false,
+      "numeric_limit": null
+    }
+  ]
+}
