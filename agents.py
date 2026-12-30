@@ -20,7 +20,7 @@ load_dotenv()
 DEFAULT_MODEL = "gemini-helium"
 DEFAULT_BATCH_SIZE = 4
 MAX_RETRIES = 2
-REQUEST_TIMEOUT_MS = 45_000
+REQUEST_TIMEOUT_MS = 90_000
 
 
 def get_config() -> tuple[str, str]:
@@ -67,7 +67,17 @@ def _is_rate_limit_or_transient(exc: Exception) -> bool:
     msg = str(exc).lower()
     return any(
         tok in msg
-        for tok in ("429", "resource_exhausted", "rate limit", "quota", "503", "unavailable", "timeout")
+        for tok in (
+            "429",
+            "resource_exhausted",
+            "rate limit",
+            "quota",
+            "503",
+            "504",
+            "deadline_exceeded",
+            "unavailable",
+            "timeout",
+        )
     )
 
 

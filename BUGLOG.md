@@ -35,3 +35,8 @@ Real errors encountered while building and running this project, and how they we
 ## 7. `gemini-2.5-flash` returned `404 NOT_FOUND` on this API key
 - **Symptom:** Live latency check showed `gemini-2.5-flash` is unavailable to new users (`404 NOT_FOUND`), while `gemini-helium` returned `503 UNAVAILABLE` and `gemini-3.5-flash` succeeded in `4.58s`.
 - **Fix:** Tested `GEMINI_MODEL=gemini-3.5-flash` in the UI, which ran slightly slower than `gemini-helium` on full contract runs, so reverted `.env` back to `GEMINI_MODEL=gemini-helium` (keeping model configurable via `.env` / Streamlit secrets).
+
+## 8. `504 DEADLINE_EXCEEDED` on Streamlit Cloud with 45s timeout
+- **Symptom:** Live deployed app routed all 8 clauses to `Human review` with `504 DEADLINE_EXCEEDED: Deadline expired before operation could complete.`
+- **Cause:** `HttpOptions(timeout=45_000)` was too tight for a full 4-clause `gemini-helium` batch, and `_is_rate_limit_or_transient()` didn't retry `504` / `deadline_exceeded`.
+- **Fix:** Increased `REQUEST_TIMEOUT_MS` to `90_000` (90s) and added `"504"` and `"deadline_exceeded"` to the transient retry list in `agents.py`.
